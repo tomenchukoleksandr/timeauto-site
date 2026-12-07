@@ -354,7 +354,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           </dd></div>
           <div><dt>Соцмережі</dt><dd class="pills">
             <a class="pill" href="https://www.instagram.com/timeautoua/" target="_blank" rel="noopener">Instagram</a>
-            <a class="pill" data-social="tiktok" href="#" target="_blank" rel="noopener" hidden>TikTok</a>
             <a class="pill" data-social="facebook" href="#" target="_blank" rel="noopener" hidden>Facebook</a>
           </dd></div>
         </dl>
@@ -386,7 +385,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 document.getElementById('y').textContent = new Date().getFullYear();
 
 /* Social links: paste the TikTok / Facebook page URLs here and the buttons appear. */
-const SOCIAL = { tiktok: '', facebook: '' };
+const SOCIAL = { facebook: '' };
 document.querySelectorAll('[data-social]').forEach(a => {
   const url = SOCIAL[a.dataset.social];
   if (url) { a.href = url; a.hidden = false; }
