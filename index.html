@@ -161,6 +161,10 @@ dt{font-size:13px;color:var(--muted);margin-bottom:4px}
 dd{font-size:20px}
 dd a{text-decoration:none;border-bottom:1px solid var(--line)}
 dd a:hover{border-color:var(--accent)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills .pill{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:500;transition:border-color .2s,background .2s}
+.pills .pill:hover{border-color:var(--accent);background:rgba(156,195,230,.08)}
+.pill[hidden]{display:none}
 .map{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-height:380px;background:#1A1E23 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27%3E%3Cpath d=%27M0 20h40M20 0v40%27 stroke=%27%23262A2F%27/%3E%3C/svg%3E")}
 .map-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .map iframe{width:100%;height:100%;min-height:380px;border:0;}
@@ -343,7 +347,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <div><dt>Адреса</dt><dd>Ужгород, вул. Капушанська, 170</dd></div>
           <div><dt>Телефон</dt><dd><a href="tel:+380501835083">+380 50 183 50 83</a><br><a href="tel:+380992627172">+380 99 262 71 72</a></dd></div>
           <div><dt>Графік</dt><dd>Пн–Пт, 9:00–18:00</dd></div>
-          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/timeautoua/" target="_blank" rel="noopener">@timeautoua</a></dd></div>
+          <div><dt>Написати в месенджер</dt><dd class="pills">
+            <a class="pill" href="https://t.me/+380501835083" target="_blank" rel="noopener">Telegram</a>
+            <a class="pill" href="viber://chat?number=%2B380501835083">Viber</a>
+            <a class="pill" href="https://wa.me/380501835083" target="_blank" rel="noopener">WhatsApp</a>
+          </dd></div>
+          <div><dt>Соцмережі</dt><dd class="pills">
+            <a class="pill" href="https://www.instagram.com/timeautoua/" target="_blank" rel="noopener">Instagram</a>
+            <a class="pill" data-social="tiktok" href="#" target="_blank" rel="noopener" hidden>TikTok</a>
+            <a class="pill" data-social="facebook" href="#" target="_blank" rel="noopener" hidden>Facebook</a>
+          </dd></div>
         </dl>
       </div>
       <div class="reveal">
@@ -371,6 +384,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
+
+/* Social links: paste the TikTok / Facebook page URLs here and the buttons appear. */
+const SOCIAL = { tiktok: '', facebook: '' };
+document.querySelectorAll('[data-social]').forEach(a => {
+  const url = SOCIAL[a.dataset.social];
+  if (url) { a.href = url; a.hidden = false; }
+});
 
 /* Before/after slider: reflector stripes on a car panel, dented vs. repaired. */
 (function(){
